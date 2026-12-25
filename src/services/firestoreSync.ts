@@ -12,6 +12,7 @@ import {
   Timestamp,
   where,
   writeBatch,
+  onSnapshot,
 } from 'firebase/firestore';
 import { db, handleFirestoreError, OperationType } from '../lib/firebase';
 import { BranchId, ChatSession, ErpState, UserRole } from '../types/erp';
