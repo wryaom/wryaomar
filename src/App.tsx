@@ -294,6 +294,19 @@ export default function App() {
             setSyncMessage('داتای ئەم ئامێرە جیاوازە لە هەور. تکایە یەکێکیان هەڵبژێرە.');
           }
           setCloudReadyUid(nextUser.uid);
+          // چالاککردنی هاوکاتبوونی ڕاستەوخۆ (Real-time Sync)
+        subscribeToWorkspace(nextUser.uid, EMPTY_ERP_STATE, (liveResult) => {
+          const liveHashes = getWorkspaceHashes(liveResult.state, liveResult.presentModules);
+          const localHashes = getWorkspaceHashes(stateRef.current);
+          if (hasWorkspaceChanged(liveHashes, localHashes)) {
+            lastSyncedHashesRef.current = liveHashes;
+            setCloudCounts(liveResult.counts);
+            setLastSyncedAt(liveResult.updatedAt);
+            setCloudConflict(false);
+            setState(liveResult.state);
+            setSyncStatus('saved');
+          }
+        });
         } else if (loadAutoBackupEnabled()) {
           const saved = await saveWorkspaceToCloud(nextUser.uid, stateRef.current, { forceFull: true });
           lastSyncedHashesRef.current = saved.hashes;
