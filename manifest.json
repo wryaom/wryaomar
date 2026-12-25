@@ -1,6 +1,6 @@
 {
   "background_color": "#ffffff",
-  "description": "سیستەمی بەڕێوەبردنی بازرگانی JUST — شیکاری فرۆشتن، جوڵەی پارە، قازانج، کۆگا، کڕیاران و یاریدەدەری ژیری دەستکرد بە زمانی کوردی.",
+  "description": "سیستەمی بەڕێوەبردنی بازرگانی JUST - شیکاری فرۆشتن، جوڵەی پارە، قازانج، کۆگا، کڕیاران و یاریدەدەری ژیری دەستکرد بە زمانی کوردی.",
   "dir": "ltr",
   "display": "standalone",
   "name": "JUST ERP",
@@ -11,17 +11,16 @@
   "theme_color": "#ffffff",
   "icons": [
     {
-      "src": "https://coruscating-cendol-eae371.netlify.app/favicon.ico",
-      "type": "image/x-icon",
-      "sizes": "48x48",
-      "isSquare": true,
-      "isPng": false,
-      "isWebp": false,
-      "isJpg": false,
-      "width": 48,
-      "is512x512": false,
-      "is256x256": false,
-      "is192x192": false
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
