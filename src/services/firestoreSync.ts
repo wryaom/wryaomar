@@ -493,3 +493,49 @@ export async function loadWorkspaceFromCloud(
     }
   });
 }
+
+export function subscribeToWorkspace(
+  uid: string,
+  baseState: ErpState,
+  onUpdate: (result: CloudWorkspaceResult) => void,
+): () => void {
+  const modQuery = query(
+    collection(db, 'workspaces', uid, 'modules'),
+    where('ownerId', '==', uid),
+    limit(20),
+  );
+
+  const unsubscribe = onSnapshot(
+    modQuery,
+    (modSnap) => {
+      if (modSnap.empty) return;
+
+      const rawMerged: Partial<ErpState> = {
+        companyName: baseState.companyName,
+        exchangeRateIqd: baseState.exchangeRateIqd,
+      };
+
+      const presentModules: ModuleKey[] = [];
+      modSnap.forEach((docSnap) => {
+        const d = docSnap.data() as { moduleName?: ModuleKey; items?: unknown[] };
+        if (d.moduleName && MODULE_KEYS.includes(d.moduleName) && Array.isArray(d.items)) {
+          (rawMerged as Record<string, unknown>)[d.moduleName] = d.items;
+          presentModules.push(d.moduleName);
+        }
+      });
+
+      const merged = normalizeErpState(rawMerged, baseState);
+      onUpdate({
+        state: merged,
+        updatedAt: formatCloudTimestamp(new Date()) || '',
+        counts: computeCounts(merged),
+        presentModules,
+      });
+    },
+    (error) => {
+      console.error('Realtime sync error:', error);
+    },
+  );
+
+  return unsubscribe;
+}
