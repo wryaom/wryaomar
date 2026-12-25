@@ -1,0 +1,6 @@
+{
+  "name": "JUST ERP",
+  "description": "سیستەمی بەڕێوەبردنی بازرگانی JUST — شیکاری فرۆشتن، جوڵەی پارە، قازانج، کۆگا، کڕیاران و یاریدەدەری ژیری دەستکرد بە زمانی کوردی",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
