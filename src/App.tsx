@@ -41,6 +41,7 @@ import {
   hasWorkspaceChanged,
   loadOrCreateUserProfile,
   loadWorkspaceFromCloud,
+  subscribeToWorkspace,
   saveWorkspaceToCloud,
   updateUserRoleAndBranch,
   WorkspaceCounts,
