@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.netlify.coruscating_cendol_eae371.twa",
+        "sha256_cert_fingerprints": ["D2:70:44:26:92:E6:F3:B9:5B:04:2D:D3:ED:2C:1B:E3:A0:C6:07:FF:76:CE:E1:59:E4:53:BD:32:BE:23:71:A8"]
+      }
+    }]
